@@ -1,6 +1,6 @@
 import ButtonComponent from "@/components/button";
 import React, { useCallback } from "react";
-import { Text, TouchableOpacity, View, FlatList } from "react-native";
+import { Text, TouchableOpacity, View, FlatList, _View } from "react-native";
 import { styles } from "./styles";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -43,26 +43,32 @@ const HomeView = () => {
     <View style={styles.container}>
       <HeaderComponent />
 
+      <View style={styles.headerLista}>
+        <Text style={styles.tituloLista}>Metas</Text>
+      </View>
+
       <FlatList
         data={metas}
         keyExtractor={(item) => String(item.id || Math.random())}
         renderItem={({ item }) => (
-          <View style={styles.card}>
+          <TouchableOpacity
+            style={styles.cardAction}
+            activeOpacity={0.7}
+            onPress={() =>
+              navigation.navigate("MetaAndamento", {
+                target: item,
+              })
+            }
+          >
+
             <View style={styles.cardInfo}>
               <Text style={styles.cardTitle}>{item.nome}</Text>
               <Text style={styles.cardValue}>R$ {String(item.valorTotal)}</Text>
             </View>
-            <TouchableOpacity
-              style={styles.cardAction}
-              onPress={() =>
-                navigation.navigate("MetaAndamento", {
-                  target: item,
-                })
-              }
-            >
-              <Ionicons name="arrow-up-right-box" size={22} color="#1a1a1a" />
-            </TouchableOpacity>
-          </View>
+
+            <Ionicons name="chevron-forward" size={22} color="#1a1a1a" />
+
+          </TouchableOpacity>
         )}
         ListEmptyComponent={renderEmpty}
         contentContainerStyle={styles.listContent}

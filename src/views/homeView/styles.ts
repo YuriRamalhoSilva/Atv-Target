@@ -35,14 +35,36 @@ export const styles = StyleSheet.create({
     fontWeight: "600",
     color: "#1a1a1a",
   },
+  headerLista: {
+  width: "100%",
+  paddingHorizontal: 20, 
+  marginBottom: 10,     
+  marginTop: 20,         
+},
+tituloLista: {
+  fontSize: 20,
+  fontWeight: "bold",
+  color: "#333",
+  textAlign: "left",   
+},
+  
   cardValue: {
     fontSize: 14,
     color: "#888",
   },
   cardAction: {
-    padding: 8,
-    borderRadius: 10,
-    backgroundColor: "#f2f2f2",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: "#ffffff",
+    borderRadius: 16,
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
   },
 
   emptyContainer: {

@@ -61,28 +61,28 @@ const MetaView = ({ navigation, route }: NavigationProps) => {
     ]);
   };
 
+  const handleValueChange = (text: string) => {
+    const cleanedValue = text.replace(/[^0-9.,]/g, "");
+    setMetaValue(cleanedValue);
+  };
+
   const submit = async () => {
-    if (!metaName && !metaValue) {
+    if (!metaName || !metaValue) {
       Alert.alert("Preencha o nome da meta e o valor!");
       return;
     }
 
+    const payload = {
+      id: isEditing ? target.id : Date.now(),
+      nome: metaName,
+      valorTotal: metaValue.replace(',', '.'),
+    };
+
     if (isEditing) {
-      const updatedPayload = {
-        id: target.id,
-        nome: metaName,
-        valorTotal: metaValue,
-      };
-      await targetStorage.update(updatedPayload);
+      await targetStorage.update(payload);
       navigation.goBack();
       return;
     }
-
-    const payload = {
-      id: Date.now(),
-      nome: metaName,
-      valorTotal: metaValue,
-    };
 
     await targetStorage.add(payload);
     navigation.goBack();
@@ -103,11 +103,11 @@ const MetaView = ({ navigation, route }: NavigationProps) => {
         />
         <InputComponent
           label="Valor da Meta"
-          placeholder="EX: R$1000,00"
+          placeholder="EX: 1000.00"
           keyboardType="decimal-pad"
           required
           value={metaValue}
-          onChangeText={setMetaValue}
+          onChangeText={handleValueChange}
         />
       </View>
       <View style={styles.button}>
